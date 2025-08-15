@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>บทที่ 4: การทำข้อมูลให้เป็นภาพ และการสื่อสารด้วยข้อมูล</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+        }
+        /* Custom styles for active nav link */
+        .nav-link-active {
+            color: #3b82f6; /* blue-500 */
+            font-weight: 700;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #60a5fa;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-md transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="#home" class="text-xl font-bold text-blue-600">Data Viz 101</a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-6 items-center">
+                    <a href="#why" class="nav-link text-slate-600 hover:text-blue-500 transition">ทำไมต้องใช้ภาพ?</a>
+                    <a href="#charts" class="nav-link text-slate-600 hover:text-blue-500 transition">เครื่องมือพื้นฐาน</a>
+                    <a href="#design" class="nav-link text-slate-600 hover:text-blue-500 transition">หลักการออกแบบ</a>
+                    <a href="#storytelling" class="nav-link text-slate-600 hover:text-blue-500 transition">การเล่าเรื่อง</a>
+                    <a href="#pitfalls" class="nav-link text-slate-600 hover:text-blue-500 transition">ข้อควรระวัง</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-button" class="md:hidden text-slate-800">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <a href="#why" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">ทำไมต้องใช้ภาพ?</a>
+            <a href="#charts" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">เครื่องมือพื้นฐาน</a>
+            <a href="#design" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">หลักการออกแบบ</a>
+            <a href="#storytelling" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">การเล่าเรื่อง</a>
+            <a href="#pitfalls" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">ข้อควรระวัง</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section 1: Hero -->
+        <section id="home" class="min-h-screen flex items-center bg-cover bg-center pt-16" style="background-image: url('https://placehold.co/1920x1080/1e293b/94a3b8?text=Data+Visualization');">
+            <div class="container mx-auto px-4 text-center bg-black/20 backdrop-blur-sm py-12 rounded-xl">
+                <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight">บทที่ 4: การทำข้อมูลให้เป็นภาพ<br>และการสื่อสารด้วยข้อมูล</h1>
+                <p class="mt-4 text-lg md:text-xl text-white/90">เปลี่ยนข้อมูลตัวเลขที่น่าเบื่อ ให้กลายเป็นภาพที่ทรงพลังและเล่าเรื่องได้</p>
+            </div>
+        </section>
+
+        <!-- Section 2: Why Visualize? -->
+        <section id="why" class="py-20 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">ทำไมต้องสื่อสารด้วยภาพ?</h2>
+                <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12">เพราะสมองของคนเราประมวลผลภาพได้เร็วกว่าข้อความหลายเท่า การใช้ภาพช่วยให้เราเห็น "ประเด็นสำคัญ" และ "รูปแบบ" ที่ซ่อนอยู่ในข้อมูลได้ทันที</p>
+                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+                    <div class="bg-slate-100 p-6 rounded-lg shadow-md w-full md:w-1/3">
+                        <svg class="w-16 h-16 mx-auto text-red-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                        <h3 class="text-xl font-bold mb-2">ข้อมูลตัวเลข</h3>
+                        <p class="text-slate-600">เข้าใจยาก, ใช้เวลาตีความนาน, มองไม่เห็นภาพรวม</p>
+                    </div>
+                    <div class="text-5xl text-blue-500 font-bold">&rarr;</div>
+                    <div class="bg-blue-100 p-6 rounded-lg shadow-lg w-full md:w-1/3 border-2 border-blue-400">
+                        <svg class="w-16 h-16 mx-auto text-blue-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
+                        <h3 class="text-xl font-bold mb-2">ข้อมูลภาพ (กราฟ)</h3>
+                        <p class="text-slate-600">เข้าใจง่าย, สื่อสารตรงประเด็น, เห็นแนวโน้มชัดเจน</p>
+                    </div>
+                </div>
+                 <p class="mt-12 text-2xl font-semibold italic text-slate-700">"ภาพหนึ่งภาพ แทนคำพูดได้นับพันคำ"</p>
+            </div>
+        </section>
+
+        <!-- Section 3: Chart Types -->
+        <section id="charts" class="py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">เครื่องมือพื้นฐาน: เลือกกราฟให้ถูกกับงาน</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Pie Chart -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-2 text-sky-600">แผนภูมิวงกลม (Pie Chart)</h3>
+                        <p class="text-slate-600 mb-4">ใช้เมื่อต้องการแสดง <span class="font-bold text-sky-600">"สัดส่วน"</span> ของข้อมูลเทียบกับทั้งหมด (100%) เหมาะกับข้อมูลที่มีกลุ่มไม่เยอะมาก</p>
+                        <p class="font-semibold mb-2">ตัวอย่าง: วิชาที่เพื่อนๆ ในห้องชอบมากที่สุด</p>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <!-- Bar Chart -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-2 text-emerald-600">แผนภูมิแท่ง (Bar Chart)</h3>
+                        <p class="text-slate-600 mb-4">ใช้เมื่อต้องการ <span class="font-bold text-emerald-600">"เปรียบเทียบปริมาณ"</span> ของข้อมูลแต่ละรายการอย่างชัดเจน</p>
+                        <p class="font-semibold mb-2">ตัวอย่าง: จำนวนชั่วโมงที่ใช้ใน Social Media ต่อสัปดาห์</p>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                    <!-- Line Chart -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-2 text-amber-600">กราฟเส้น (Line Chart)</h3>
+                        <p class="text-slate-600 mb-4">เหมาะที่สุดสำหรับการแสดง <span class="font-bold text-amber-600">"แนวโน้ม"</span> หรือการเปลี่ยนแปลงของข้อมูลตามช่วงเวลา</p>
+                        <p class="font-semibold mb-2">ตัวอย่าง: คะแนนเก็บวิชาคณิตศาสตร์ 5 ครั้งล่าสุด</p>
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                    <!-- Scatter Plot -->
+                    <div class="bg-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-2xl font-bold mb-2 text-rose-600">แผนภาพการกระจาย (Scatter Plot)</h3>
+                        <p class="text-slate-600 mb-4">ใช้เพื่อดู <span class="font-bold text-rose-600">"ความสัมพันธ์"</span> ระหว่างข้อมูล 2 ชุด ว่ามีความเกี่ยวข้องกันหรือไม่ อย่างไร</p>
+                        <p class="font-semibold mb-2">ตัวอย่าง: ความสัมพันธ์ระหว่าง "ชั่วโมงอ่านหนังสือ" กับ "คะแนนสอบ"</p>
+                        <canvas id="scatterChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Design Principles -->
+        <section id="design" class="py-20 bg-white">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">หลักการออกแบบ: 7 ตัวแปรในการมองเห็น</h2>
+                <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12">การออกแบบกราฟที่ดี ไม่ใช่แค่เลือกชนิดให้ถูก แต่ต้องใช้องค์ประกอบเหล่านี้เพื่อช่วยเน้นย้ำประเด็นที่เราต้องการจะสื่อ</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6">
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <span class="font-semibold">ตำแหน่ง</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <span class="font-semibold">รูปร่าง</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="m5 19 7-7 7 7"/></svg>
+                        <span class="font-semibold">ทิศทาง</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                        <span class="font-semibold">ลวดลาย</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
+                        <span class="font-semibold">ขนาด</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 1 0 10 10"/></svg>
+                        <span class="font-semibold">ความเข้ม</span>
+                    </div>
+                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
+                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+                        <span class="font-semibold">สี</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Storytelling -->
+        <section id="storytelling" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Data Storytelling: การเล่าเรื่องจากข้อมูล</h2>
+                    <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12">กราฟที่ดีอย่างเดียวไม่พอ ต้องเล่าเรื่องให้เป็นด้วย! การนำเสนอที่น่าสนใจต้องมีโครงสร้างเหมือนการเล่านิทาน เพื่อดึงดูดให้ผู้ฟังติดตาม</p>
+                </div>
+                <div class="relative max-w-4xl mx-auto h-64 md:h-80">
+                    <!-- SVG Story Arc -->
+                    <svg class="absolute inset-0 w-full h-full" viewBox="0 0 800 300" preserveAspectRatio="none">
+                        <path d="M 50 250 Q 400 50, 750 250" stroke="#cbd5e1" stroke-width="8" fill="none" stroke-dasharray="20 10"/>
+                    </svg>
+                    <!-- Story Points -->
+                    <div class="absolute w-full h-full flex flex-col md:flex-row justify-between items-end md:items-center pb-8 md:pb-0 px-4 md:px-12">
+                        <div class="text-center transform md:-translate-y-8">
+                            <div class="w-20 h-20 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-2 shadow-lg">1</div>
+                            <h3 class="text-xl font-bold">จุดเริ่มต้น</h3>
+                            <p class="text-sm text-slate-600">ปูเรื่อง, บอกที่มา</p>
+                        </div>
+                        <div class="text-center transform md:-translate-y-32">
+                            <div class="w-24 h-24 bg-red-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-2 shadow-lg">2</div>
+                            <h3 class="text-xl font-bold">จุดพีค (Insight)</h3>
+                            <p class="text-sm text-slate-600">สิ่งที่ค้นพบ, ประเด็นสำคัญ</p>
+                        </div>
+                        <div class="text-center transform md:-translate-y-8">
+                            <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center text-white text-2xl font-bold mx-auto mb-2 shadow-lg">3</div>
+                            <h3 class="text-xl font-bold">บทสรุป</h3>
+                            <p class="text-sm text-slate-600">ข้อสรุป, สิ่งที่ต้องทำต่อ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Pitfalls -->
+        <section id="pitfalls" class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">ข้อควรระวัง! กับดักที่ทำให้คนเข้าใจผิด</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Misleading Chart 1: Truncated Y-Axis -->
+                    <div class="border-2 border-red-300 bg-red-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-red-700 mb-2">❌ แกน Y ไม่เริ่มจาก 0</h3>
+                        <p class="text-slate-600 mb-4">การตัดแกน Y ทำให้ความแตกต่างของข้อมูลดูเกินจริงไปมาก ทั้งที่จริงแล้วอาจต่างกันเพียงเล็กน้อย</p>
+                        <div class="w-full bg-white p-2 rounded border">
+                            <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <text x="150" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="#4B5563">คะแนนเฉลี่ย</text>
+                                <!-- Y-Axis lines and labels -->
+                                <line x1="40" y1="30" x2="280" y2="30" stroke="#D1D5DB" stroke-width="1"/>
+                                <text x="35" y="35" text-anchor="end" font-size="10" fill="#6B7280">90</text>
+                                <line x1="40" y1="80" x2="280" y2="80" stroke="#D1D5DB" stroke-width="1"/>
+                                <text x="35" y="85" text-anchor="end" font-size="10" fill="#6B7280">85</text>
+                                <line x1="40" y1="130" x2="280" y2="130" stroke="#D1D5DB" stroke-width="1"/>
+                                <text x="35" y="135" text-anchor="end" font-size="10" fill="#6B7280">80</text>
+                                <!-- Jagged line for truncated axis -->
+                                <path d="M 38 145 L 42 150 L 38 155 L 42 160" stroke="#6B7280" stroke-width="1.5" fill="none"/>
+                                <!-- X-Axis line -->
+                                <line x1="40" y1="170" x2="280" y2="170" stroke="#6B7280" stroke-width="1.5"/>
+                                <!-- Bar 1 -->
+                                <rect x="80" y="110" width="40" height="60" fill="#F87171"/>
+                                <text x="100" y="185" text-anchor="middle" font-size="10" fill="#4B5563">เทอม 1</text>
+                                <text x="100" y="105" text-anchor="middle" font-size="10" fill="#4B5563">82</text>
+                                <!-- Bar 2 -->
+                                <rect x="180" y="70" width="40" height="100" fill="#F87171"/>
+                                <text x="200" y="185" text-anchor="middle" font-size="10" fill="#4B5563">เทอม 2</text>
+                                <text x="200" y="65" text-anchor="middle" font-size="10" fill="#4B5563">86</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Misleading Chart 2: Area as quantity -->
+                    <div class="border-2 border-red-300 bg-red-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-red-700 mb-2">❌ ใช้ขนาดรูปภาพไม่สมส่วน</h3>
+                        <p class="text-slate-600 mb-4">การใช้ "พื้นที่" ของรูปแทนตัวเลข จะทำให้การเปรียบเทียบผิดเพี้ยน (วงกลม B ควรใหญ่กว่า A แค่ 25% แต่ในภาพใหญ่กว่า 2 เท่า)</p>
+                         <div class="w-full bg-white p-2 rounded border flex items-center justify-center h-[216px]">
+                            <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <text x="150" y="15" text-anchor="middle" font-size="12" font-weight="bold" fill="#4B5563">งบประมาณ (ล้านบาท)</text>
+                                <!-- Circle A -->
+                                <circle cx="80" cy="110" r="40" fill="#FDBA74"/>
+                                <text x="80" y="115" text-anchor="middle" font-size="16" font-weight="bold" fill="#c2410c">2.0</text>
+                                <text x="80" y="170" text-anchor="middle" font-size="12" fill="#4B5563">โครงการ A</text>
+                                <!-- Circle B -->
+                                <circle cx="210" cy="100" r="60" fill="#FDBA74"/>
+                                <text x="210" y="105" text-anchor="middle" font-size="16" font-weight="bold" fill="#c2410c">2.5</text>
+                                <text x="210" y="170" text-anchor="middle" font-size="12" fill="#4B5563">โครงการ B</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <!-- Misleading Chart 3: 3D Chart -->
+                    <div class="border-2 border-red-300 bg-red-50 p-6 rounded-lg">
+                        <h3 class="text-xl font-bold text-red-700 mb-2">❌ แผนภูมิ 3 มิติที่บิดเบือน</h3>
+                        <p class="text-slate-600 mb-4">มุมมองแบบ 3 มิติ ทำให้สัดส่วนที่อยู่ "ด้านหน้า" (สีส้ม 39%) ดูมีขนาดใหญ่ใกล้เคียงกับชิ้นที่อยู่ "ด้านหลัง" (สีฟ้า 41%)</p>
+                        <div class="w-full bg-white p-2 rounded border flex items-center justify-center h-[216px]">
+                           <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+                                <g transform="translate(150, 110) scale(1, 0.5) rotate(10)">
+                                    <!-- Back slice (blue) -->
+                                    <path d="M 0 0 L 80 0 A 80 80 0 0 1 -7.02 79.68 Z" fill="#60A5FA"/>
+                                    <!-- Front slice (orange) -->
+                                    <path d="M 0 0 L -7.02 79.68 A 80 80 0 0 1 0 -80 L 0 0 Z" fill="#FB923C"/>
+                                </g>
+                                <text x="220" y="70" font-size="12" fill="#FB923C">39%</text>
+                                <text x="80" y="150" font-size="12" fill="#60A5FA">41%</text>
+                           </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p>สร้างสรรค์เพื่อการเรียนรู้ โดย kru-Rote</p>
+            <p class="text-sm text-slate-400 mt-2">เนื้อหาอ้างอิงจาก หนังสือเรียนรายวิชาพื้นฐานวิทยาศาสตร์และเทคโนโลยี (วิทยาการคำนวณ) ม.5</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Mobile Menu Toggle ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // --- Close mobile menu on link click ---
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- Active Nav Link on Scroll ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const header = document.getElementById('header');
+        let headerHeight = header.offsetHeight;
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - headerHeight - 20; // Add offset
+                if (pageYOffset >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('nav-link-active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('nav-link-active');
+                }
+            });
+
+            // --- Shrink header on scroll ---
+            if (window.scrollY > 50) {
+                header.classList.add('h-14');
+                header.classList.remove('h-16');
+            } else {
+                header.classList.add('h-16');
+                header.classList.remove('h-14');
+            }
+        });
+        
+        // --- Chart.js Implementations ---
+        // 1. Pie Chart
+        const pieCtx = document.getElementById('pieChart').getContext('2d');
+        new Chart(pieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['คณิตศาสตร์', 'วิทยาศาสตร์', 'ภาษาอังกฤษ', 'ศิลปะ', 'พละ'],
+                datasets: [{
+                    label: 'วิชาที่ชอบ',
+                    data: [30, 25, 20, 15, 10],
+                    backgroundColor: ['#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // 2. Bar Chart
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Facebook', 'Instagram', 'TikTok', 'X (Twitter)', 'YouTube'],
+                datasets: [{
+                    label: 'ชั่วโมง/สัปดาห์',
+                    data: [8, 10, 12, 5, 9],
+                    backgroundColor: '#10b981',
+                    borderColor: '#059669',
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                responsive: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // 3. Line Chart
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['ครั้งที่ 1', 'ครั้งที่ 2', 'ครั้งที่ 3', 'ครั้งที่ 4', 'ครั้งที่ 5'],
+                datasets: [{
+                    label: 'คะแนน',
+                    data: [7, 6, 8, 7, 9],
+                    fill: false,
+                    borderColor: '#f59e0b',
+                    tension: 0.1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false,
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        max: 10
+                    }
+                }
+            }
+        });
+
+        // 4. Scatter Chart
+        const scatterCtx = document.getElementById('scatterChart').getContext('2d');
+        new Chart(scatterCtx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'นักเรียนแต่ละคน',
+                    data: [
+                        {x: 1, y: 5}, {x: 2, y: 6}, {x: 3, y: 7}, {x: 4, y: 8}, {x: 5, y: 8},
+                        {x: 1.5, y: 6}, {x: 2.5, y: 5}, {x: 3.5, y: 9}, {x: 4.5, y: 10}, {x: 0.5, y: 4}
+                    ],
+                    backgroundColor: '#ef4444'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        type: 'linear',
+                        position: 'bottom',
+                        title: {
+                            display: true,
+                            text: 'ชั่วโมงอ่านหนังสือ'
+                        }
+                    },
+                    y: {
+                       title: {
+                            display: true,
+                            text: 'คะแนนสอบ (เต็ม 10)'
+                        } 
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
