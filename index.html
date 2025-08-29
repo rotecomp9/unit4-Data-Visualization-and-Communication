@@ -47,6 +47,7 @@
                     <a href="#why" class="nav-link text-slate-600 hover:text-blue-500 transition">ทำไมต้องใช้ภาพ?</a>
                     <a href="#charts" class="nav-link text-slate-600 hover:text-blue-500 transition">เครื่องมือพื้นฐาน</a>
                     <a href="#design" class="nav-link text-slate-600 hover:text-blue-500 transition">หลักการออกแบบ</a>
+                    <a href="#presentation-styles" class="nav-link text-slate-600 hover:text-blue-500 transition">รูปแบบการนำเสนอ</a>
                     <a href="#storytelling" class="nav-link text-slate-600 hover:text-blue-500 transition">การเล่าเรื่อง</a>
                     <a href="#pitfalls" class="nav-link text-slate-600 hover:text-blue-500 transition">ข้อควรระวัง</a>
                 </nav>
@@ -62,6 +63,7 @@
             <a href="#why" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">ทำไมต้องใช้ภาพ?</a>
             <a href="#charts" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">เครื่องมือพื้นฐาน</a>
             <a href="#design" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">หลักการออกแบบ</a>
+            <a href="#presentation-styles" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">รูปแบบการนำเสนอ</a>
             <a href="#storytelling" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">การเล่าเรื่อง</a>
             <a href="#pitfalls" class="block py-3 px-4 text-slate-600 hover:bg-blue-50">ข้อควรระวัง</a>
         </div>
@@ -81,20 +83,56 @@
             <div class="container mx-auto px-4 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">ทำไมต้องสื่อสารด้วยภาพ?</h2>
                 <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12">เพราะสมองของคนเราประมวลผลภาพได้เร็วกว่าข้อความหลายเท่า การใช้ภาพช่วยให้เราเห็น "ประเด็นสำคัญ" และ "รูปแบบ" ที่ซ่อนอยู่ในข้อมูลได้ทันที</p>
-                <div class="flex flex-col md:flex-row items-center justify-center gap-8">
-                    <div class="bg-slate-100 p-6 rounded-lg shadow-md w-full md:w-1/3">
-                        <svg class="w-16 h-16 mx-auto text-red-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                        <h3 class="text-xl font-bold mb-2">ข้อมูลตัวเลข</h3>
-                        <p class="text-slate-600">เข้าใจยาก, ใช้เวลาตีความนาน, มองไม่เห็นภาพรวม</p>
+                
+                <p class="mt-12 text-2xl font-semibold italic text-slate-700">"ภาพหนึ่งภาพ แทนคำพูดได้นับพันคำ"</p>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 items-center gap-8 max-w-6xl mx-auto">
+                    <!-- Data Table -->
+                    <div class="text-left p-4 border rounded-lg bg-slate-50">
+                        <h3 class="font-bold text-center mb-2">ข้อมูลดิบ (ตาราง)</h3>
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="p-2 text-left">ประเทศ</th>
+                                    <th class="p-2 text-right">จำนวนประชากร (คน)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b">
+                                    <td class="p-2">จีน</td>
+                                    <td class="p-2 text-right font-mono">1,412,630,930</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2">อินเดีย</td>
+                                    <td class="p-2 text-right font-mono">1,347,542,476</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2">สหรัฐอเมริกา</td>
+                                    <td class="p-2 text-right font-mono">325,757,969</td>
+                                </tr>
+                                <tr class="border-b">
+                                    <td class="p-2">อินโดนีเซีย</td>
+                                    <td class="p-2 text-right font-mono">265,568,004</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2">บราซิล</td>
+                                    <td class="p-2 text-right font-mono">210,177,212</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <p class="mt-2 text-sm text-slate-500 text-center">ต้องใช้เวลาอ่านและเปรียบเทียบตัวเลข</p>
                     </div>
+
                     <div class="text-5xl text-blue-500 font-bold">&rarr;</div>
-                    <div class="bg-blue-100 p-6 rounded-lg shadow-lg w-full md:w-1/3 border-2 border-blue-400">
-                        <svg class="w-16 h-16 mx-auto text-blue-500 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
-                        <h3 class="text-xl font-bold mb-2">ข้อมูลภาพ (กราฟ)</h3>
-                        <p class="text-slate-600">เข้าใจง่าย, สื่อสารตรงประเด็น, เห็นแนวโน้มชัดเจน</p>
+
+                    <!-- Bar Chart Visualization -->
+                    <div class="p-4 border rounded-lg bg-blue-50">
+                        <h3 class="font-bold text-center mb-2">ข้อมูลภาพ (กราฟแท่ง)</h3>
+                        <canvas id="populationChart"></canvas>
+                        <p class="mt-2 text-sm text-slate-500 text-center">เห็นความแตกต่างของปริมาณได้ทันที</p>
                     </div>
                 </div>
-                 <p class="mt-12 text-2xl font-semibold italic text-slate-700">"ภาพหนึ่งภาพ แทนคำพูดได้นับพันคำ"</p>
+
             </div>
         </section>
 
@@ -140,40 +178,135 @@
             <div class="container mx-auto px-4 text-center">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">หลักการออกแบบ: 7 ตัวแปรในการมองเห็น</h2>
                 <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12">การออกแบบกราฟที่ดี ไม่ใช่แค่เลือกชนิดให้ถูก แต่ต้องใช้องค์ประกอบเหล่านี้เพื่อช่วยเน้นย้ำประเด็นที่เราต้องการจะสื่อ</p>
-                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-6">
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-                        <span class="font-semibold">ตำแหน่ง</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Position -->
+                    <div class="flex flex-col p-4 bg-slate-100 rounded-lg text-center">
+                        <span class="font-semibold text-lg">ตำแหน่ง (Position)</span>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">การวางข้อมูล ณ จุดต่างๆ เพื่อแสดงความสัมพันธ์ เช่น ในแผนภาพการกระจาย</p>
+                        <div class="mt-auto h-24 w-full bg-white rounded flex items-center justify-center p-2 border">
+                            <svg viewBox="0 0 100 100" class="w-full h-full"><line x1="10" y1="90" x2="90" y2="90" stroke="#ccc" /><line x1="10" y1="10" x2="10" y2="90" stroke="#ccc" /><circle cx="25" cy="75" r="4" fill="#3b82f6"/><circle cx="40" cy="60" r="4" fill="#3b82f6"/><circle cx="55" cy="50" r="4" fill="#3b82f6"/><circle cx="70" cy="35" r="4" fill="#3b82f6"/><circle cx="85" cy="20" r="4" fill="#3b82f6"/></svg>
+                        </div>
                     </div>
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-                        <span class="font-semibold">รูปร่าง</span>
+                    <!-- Size -->
+                    <div class="flex flex-col p-4 bg-slate-100 rounded-lg text-center">
+                        <span class="font-semibold text-lg">ขนาด (Size)</span>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">การใช้ขนาดที่ใหญ่-เล็กต่างกัน เพื่อบ่งบอกปริมาณที่มาก-น้อย</p>
+                        <div class="mt-auto h-24 w-full bg-white rounded flex items-center justify-center p-2 border gap-4">
+                            <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="20" cy="50" r="10" fill="#3b82f6"/><circle cx="50" cy="50" r="18" fill="#3b82f6"/><circle cx="85" cy="50" r="8" fill="#3b82f6"/></svg>
+                        </div>
                     </div>
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="m5 19 7-7 7 7"/></svg>
-                        <span class="font-semibold">ทิศทาง</span>
+                    <!-- Color -->
+                    <div class="flex flex-col p-4 bg-slate-100 rounded-lg text-center">
+                        <span class="font-semibold text-lg">สี (Color)</span>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">การใช้สีที่แตกต่างกันเพื่อจัดกลุ่มข้อมูล หรือใช้โทนสีร้อน-เย็นสื่อถึงความรู้สึก</p>
+                        <div class="mt-auto h-24 w-full bg-white rounded flex items-center justify-center p-2 border gap-4">
+                             <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="25" cy="50" r="15" fill="#3b82f6"/><rect x="60" y="35" width="30" height="30" fill="#ef4444"/></svg>
+                        </div>
                     </div>
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                        <span class="font-semibold">ลวดลาย</span>
+                    <!-- Intensity -->
+                    <div class="flex flex-col p-4 bg-slate-100 rounded-lg text-center">
+                        <span class="font-semibold text-lg">ความเข้ม (Intensity)</span>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">การใช้สีเดียวกันแต่ไล่เฉดเข้ม-อ่อน เพื่อแสดงลำดับหรือปริมาณ</p>
+                        <div class="mt-auto h-24 w-full bg-white rounded flex items-center justify-center p-2 border gap-2">
+                            <svg viewBox="0 0 100 100" class="w-full h-full"><rect x="10" y="35" width="25" height="30" fill="#93c5fd"/><rect x="38" y="35" width="25" height="30" fill="#3b82f6"/><rect x="66" y="35" width="25" height="30" fill="#1e40af"/></svg>
+                        </div>
                     </div>
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M7 12h10"/><path d="M10 18h4"/></svg>
-                        <span class="font-semibold">ขนาด</span>
+                    <!-- Shape -->
+                    <div class="flex flex-col p-4 bg-slate-100 rounded-lg text-center">
+                        <span class="font-semibold text-lg">รูปร่าง (Shape)</span>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">การใช้สัญลักษณ์หรือรูปทรงต่างๆ (วงกลม, สี่เหลี่ยม) เพื่อแบ่งประเภทข้อมูล</p>
+                        <div class="mt-auto h-24 w-full bg-white rounded flex items-center justify-center p-2 border gap-4">
+                            <svg viewBox="0 0 100 100" class="w-full h-full"><circle cx="20" cy="50" r="12" fill="#3b82f6"/><rect x="40" y="38" width="24" height="24" fill="#3b82f6"/><path d="M 72 62 L 84 38 L 96 62 Z" fill="#3b82f6"/></svg>
+                        </div>
                     </div>
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 1 0 10 10"/></svg>
-                        <span class="font-semibold">ความเข้ม</span>
-                    </div>
-                    <div class="flex flex-col items-center p-4 bg-slate-100 rounded-lg">
-                        <svg class="w-12 h-12 text-slate-700 mb-2" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
-                        <span class="font-semibold">สี</span>
+                    <!-- Texture -->
+                    <div class="flex flex-col p-4 bg-slate-100 rounded-lg text-center">
+                        <span class="font-semibold text-lg">ลวดลาย (Texture)</span>
+                        <p class="text-sm text-slate-600 mt-1 mb-3">การใช้พื้นผิวหรือลายเส้น (ลายจุด, ลายขวาง) เพื่อแยกแยะข้อมูลออกจากกัน</p>
+                        <div class="mt-auto h-24 w-full bg-white rounded flex items-center justify-center p-2 border gap-4">
+                            <svg viewBox="0 0 100 100" class="w-full h-full">
+                                <defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.5" fill="#3b82f6"/></pattern><pattern id="lines" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-2,2 l4,-4 M0,8 l8,-8 M6,10 l4,-4" stroke="#3b82f6" stroke-width="1"/></pattern></defs>
+                                <rect x="10" y="30" width="35" height="40" fill="url(#dots)" stroke="#ccc" />
+                                <rect x="55" y="30" width="35" height="40" fill="url(#lines)" stroke="#ccc" />
+                            </svg>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Section 5: Storytelling -->
+        <!-- Section 5: Presentation Styles -->
+        <section id="presentation-styles" class="py-20">
+            <div class="container mx-auto px-4">
+                <div class="text-center">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">รูปแบบการนำเสนอ</h2>
+                    <p class="max-w-3xl mx-auto text-lg text-slate-600 mb-12">เลือกรูปแบบการเล่าเรื่องให้เหมาะกับสถานการณ์และเวลาที่เรามี</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <!-- Water Cooler -->
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-16 h-16 bg-sky-100 text-sky-600 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">แบบตู้กดน้ำ</h3>
+                            <p class="text-slate-600 mt-1">เหมือนคุยกันสั้นๆ ตอนพักดื่มน้ำ เน้นสรุปใจความสำคัญด้วยภาพหรือกราฟที่เข้าใจง่ายในทันที</p>
+                            <p class="text-sm text-slate-500 mt-2"><strong>ตัวอย่าง:</strong> Infographic สรุป PM2.5 ใน 1 ภาพ, กราฟผลสำรวจด่วนใน Story IG</p>
+                        </div>
+                    </div>
+                    <!-- Cafe -->
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-16 h-16 bg-amber-100 text-amber-700 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a2 2 0 01-2-2V7a2 2 0 012-2h6.586a1 1 0 01.707.293l2.414 2.414a1 1 0 01.293.707V8z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">แบบร้านกาแฟ</h3>
+                            <p class="text-slate-600 mt-1">เหมือนนั่งคุยกับเพื่อนในร้านกาแฟ มีเวลามากขึ้น สามารถเล่าเรื่องราวที่มีรายละเอียดและความเชื่อมโยงได้</p>
+                            <p class="text-sm text-slate-500 mt-2"><strong>ตัวอย่าง:</strong> การนำเสนอรายงานหน้าชั้นเรียน, บทความวิเคราะห์ข้อมูลในเว็บไซต์ข่าว</p>
+                        </div>
+                    </div>
+                    <!-- Research Library -->
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-16 h-16 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center">
+                           <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">แบบห้องสมุด</h3>
+                            <p class="text-slate-600 mt-1">เหมือนเข้าห้องสมุดเพื่อค้นคว้าข้อมูลเชิงลึก เปิดโอกาสให้ผู้ฟังได้สำรวจและมีปฏิสัมพันธ์กับข้อมูลได้ด้วยตัวเอง</p>
+                            <div class="text-sm text-slate-500 mt-2">
+                                <p><strong>ตัวอย่าง:</strong> Dashboard ที่ให้เราเลือกดูข้อมูลได้เอง เช่น</p>
+                                <ul class="list-disc list-inside mt-1">
+                                    <li><a href="https://www.smebigdata.com/msme/dashboard-d" target="_blank" class="text-blue-600 hover:underline">ข้อมูล SME (smebigdata)</a></li>
+                                    <li><a href="https://dashboard.anamai.moph.go.th/" target="_blank" class="text-blue-600 hover:underline">ข้อมูลสุขภาพ (กรมอนามัย)</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Lab -->
+                    <div class="bg-white p-6 rounded-lg shadow-md flex items-start space-x-4">
+                        <div class="flex-shrink-0 w-16 h-16 bg-rose-100 text-rose-600 rounded-lg flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">แบบห้องทดลอง</h3>
+                            <p class="text-slate-600 mt-1">เหมือนเข้าห้องแล็บที่ได้ลงมือปฏิบัติจริง ให้ผู้ฟังได้ทดลองปรับเปลี่ยนค่าต่างๆ และแลกเปลี่ยนผลลัพธ์ที่ค้นพบกับคนอื่น</p>
+                            <p class="text-sm text-slate-500 mt-2"><strong>ตัวอย่าง:</strong> เว็บไซต์จำลองการเปลี่ยนแปลงสภาพภูมิอากาศที่เราปรับค่าต่างๆ ได้</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Storytelling -->
         <section id="storytelling" class="py-20">
             <div class="container mx-auto px-4">
                 <div class="text-center">
@@ -207,7 +340,7 @@
             </div>
         </section>
 
-        <!-- Section 6: Pitfalls -->
+        <!-- Section 7: Pitfalls -->
         <section id="pitfalls" class="py-20 bg-white">
             <div class="container mx-auto px-4">
                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">ข้อควรระวัง! กับดักที่ทำให้คนเข้าใจผิด</h2>
@@ -338,6 +471,42 @@
         });
         
         // --- Chart.js Implementations ---
+        // 0. Population Chart
+        const popCtx = document.getElementById('populationChart').getContext('2d');
+        new Chart(popCtx, {
+            type: 'bar',
+            data: {
+                labels: ['จีน', 'อินเดีย', 'สหรัฐฯ', 'อินโดฯ', 'บราซิล'],
+                datasets: [{
+                    label: 'จำนวนประชากร',
+                    data: [1412, 1347, 325, 265, 210], // Data in millions for easier display
+                    backgroundColor: '#3b82f6',
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return context.raw + ' ล้านคน';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'จำนวน (ล้านคน)'
+                        }
+                    }
+                }
+            }
+        });
+
         // 1. Pie Chart
         const pieCtx = document.getElementById('pieChart').getContext('2d');
         new Chart(pieCtx, {
